@@ -1,16 +1,29 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import StudentsManage from './page/StudentsManage'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Dashboard from './page/Dashboard'
+import MainLayout from './layout/MainLayout'
+import StudentList from './page/students/StudentList'
 
 function App() {
 
   return (
     <>
 
-      <StudentsManage/>
+      {/* <StudentsManage/> */}
+
+      <BrowserRouter>
+        <Routes>
+
+          <Route path='/' element={<MainLayout/>}>
+
+            <Route path='dashboard' element={<Dashboard/>} />
+            <Route path='/student' element={<StudentList/>} />
+
+          </Route>
+
+        </Routes>
+      </BrowserRouter>
 
     </>
   )
