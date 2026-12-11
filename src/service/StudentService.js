@@ -7,6 +7,10 @@ export const StudentService = {
         return await apiClient.get(END_POINT);
     },
 
+    getById : async (id) => {
+        return await apiClient.get(`${END_POINT}/${id}`);
+    },
+
     postData : async(data) => {
         return await apiClient.post(END_POINT,data);
     },
